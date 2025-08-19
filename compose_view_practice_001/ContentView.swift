@@ -1,24 +1,24 @@
-//
-//  ContentView.swift
-//  compose_view_practice_001
-//
-//  Created by Apple on 8/18/25.
-//
-
 import SwiftUI
-
 struct ContentView: View {
+    let tabs: [TabModel] = [
+        TabModel(icon: "house", title: "Home", view: AnyView(HomeView())),
+        TabModel(icon: "ticket", title: "Ticket", view: AnyView(TicketView())),
+        TabModel(icon: "bell", title: "Notifications", view: AnyView(NotificationView()))
+    ]
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            ForEach(tabs) { tab in
+                tab.view
+                    .tabItem {
+                        Image(systemName: tab.icon)
+                        Text(tab.title)
+                    }
+            }
         }
-        .padding()
+        .accentColor(.green)
     }
 }
-
 #Preview {
     ContentView()
 }
